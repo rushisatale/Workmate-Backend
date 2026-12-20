@@ -38,9 +38,10 @@ import {
 import "highlight.js/styles/github-dark.css";
 import "./App.css";
 
-// Spring Boot backend URLs
-const API_BASE_URL =
-  import.meta.env.VITE_API_BASE_URL || "http://localhost:8081";
+// Spring Boot backend URLs (strips any accidental trailing slash)
+const API_BASE_URL = (
+  import.meta.env.VITE_API_BASE_URL || "http://localhost:8081"
+).replace(/\/+$/, "");
 
 const ORDERS_API_URL = `${API_BASE_URL}/api/orders`;
 const CUSTOMERS_API_URL = `${API_BASE_URL}/api/customers`;
@@ -2169,7 +2170,7 @@ function App() {
         : `No orders found matching **"${keyword}"**.`;
     }
 
-    // 3. Fallback to Ollama for general AI chat
+    // 3. Fallback to Gemini AI for general chat
     const response = await axios.post(`${API_BASE_URL}/chat`, userMessage, {
       headers: {
         "Content-Type": "text/plain",
@@ -2241,7 +2242,7 @@ function App() {
 
       const errorMessage = {
         id: Date.now() + 2,
-        text: "Sorry, I couldn't connect to the server. Please check Spring Boot and Ollama.",
+        text: "Sorry, I couldn't connect to the server. Please check your backend connection.",
         sender: "ai",
       };
 
@@ -2447,7 +2448,7 @@ function App() {
 
           <div className="status">
             <span className="status-dot"></span>
-            Ollama Connected
+            Gemini AI Connected
           </div>
         </header>
 
